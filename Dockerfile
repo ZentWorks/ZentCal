@@ -7,7 +7,7 @@ COPY . .
 RUN go mod download all && go mod verify \
     && CGO_ENABLED=0 GOOS=linux go build -mod=readonly -trimpath -ldflags="-s -w" -o /out/zentcal ./cmd/zentcal
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata postgresql-client openssh-client sshpass
 WORKDIR /app
 COPY --from=build /out/zentcal /app/zentcal
